@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* Class-based dark mode so the toggle can override the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/**
+ * Semantic tokens. Components reference MEANING (surface, line, fg) rather than
+ * a literal colour, so a theme swap happens here and nowhere else.
+ * `inline` makes the utilities emit var(--x) instead of baking the value,
+ * which is what lets :root / .dark override them at runtime.
+ */
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-soft: var(--line-soft);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-faint: var(--fg-faint);
+
+  /* Inverted panels (GPA card, contact CTA) — dark in light mode, elevated in dark mode. */
+  --color-panel: var(--panel);
+  --color-panel-fg: var(--panel-fg);
+  --color-panel-fg-muted: var(--panel-fg-muted);
+
+  /* Theme-aware accent, for accent-coloured TEXT and hairlines. */
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+}
+
+/* Fixed brand ramp — identical in both themes. Used for filled surfaces
+   (buttons, dots) where white text sits on top. */
+@theme {
+  --color-accent-600: #335fff;
+  --color-accent-700: #1f45d6;
+  --color-accent-200: #c2d0ff;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #fafafa;
+  --surface-hover: #f5f5f5;
+
+  --line: #e5e5e5;
+  --line-strong: #d4d4d4;
+  --line-soft: #f0f0f0;
+
+  --fg: #171717;
+  --fg-muted: #525252;
+  --fg-subtle: #737373;
+  --fg-faint: #a3a3a3;
+
+  --panel: #0a0a0a;
+  --panel-fg: #ffffff;
+  --panel-fg-muted: #a3a3a3;
+
+  --accent: #335fff;
+  --accent-soft: #eff3ff;
+  --accent-line: #c2d0ff;
+
+  /* Background texture.
+     Glow stops run core -> mid -> edge so the falloff is defined by colour,
+     not by a blur filter. Raising the core keeps it present; dropping the
+     edge fast keeps it from bleeding into the page. */
+  --dot: rgba(0, 0, 0, 0.055);
+  --glow-core: rgba(51, 95, 255, 0.2);
+  --glow-a: rgba(51, 95, 255, 0.13);
+  --glow-b: rgba(51, 95, 255, 0.1);
+  --glow-edge: rgba(51, 95, 255, 0.04);
+  --noise-opacity: 0.028;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --surface-muted: #0f0f0f;
+  --surface-hover: #1a1a1a;
+
+  --line: #262626;
+  --line-strong: #383838;
+  --line-soft: #1c1c1c;
+
+  --fg: #fafafa;
+  --fg-muted: #a3a3a3;
+  --fg-subtle: #8f8f8f;
+  --fg-faint: #6b6b6b;
+
+  --panel: #141414;
+  --panel-fg: #fafafa;
+  --panel-fg-muted: #a3a3a3;
+
+  /* Lightened so accent text clears AA on near-black (#335fff alone is 3.98:1). */
+  --accent: #85a3ff;
+  --accent-soft: rgba(51, 95, 255, 0.15);
+  --accent-line: rgba(51, 95, 255, 0.38);
+
+  --dot: rgba(255, 255, 255, 0.06);
+  --glow-core: rgba(64, 110, 255, 0.32);
+  --glow-a: rgba(51, 95, 255, 0.2);
+  --glow-b: rgba(51, 95, 255, 0.15);
+  --glow-edge: rgba(51, 95, 255, 0.06);
+  --noise-opacity: 0.035;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* keeps anchored sections clear of the sticky header */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-bg text-fg antialiased;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-600;
+  }
+}
+
+@layer utilities {
+
+  /* Fine dot matrix — the base texture of the page. */
+  .bg-dots {
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  }
+
+  /* Theme transition, applied on the shell only so it never fights animations. */
+  .theme-transition {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
