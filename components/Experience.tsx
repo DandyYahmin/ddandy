@@ -6,7 +6,7 @@ import { Building2, ChevronDown } from "lucide-react";
 import { experiences } from "@/lib/data";
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
-import { ZoomableImage } from "./ui/ZoomableImage";
+import { ImageSlider } from "./ui/ImageSlider";
 
 export function Experience() {
   // Most recent role expanded by default; any card can be toggled independently.
@@ -131,24 +131,12 @@ export function Experience() {
                           </div>
 
                           {exp.images ? (
-                            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-line-soft pt-6 md:grid-cols-3">
-                              {exp.images.map((image) => (
-                                <figure key={image.src}>
-                                  <div className="overflow-hidden rounded-lg border border-line bg-surface-muted">
-                                    <ZoomableImage
-                                      src={image.src}
-                                      alt={image.alt}
-                                      width={image.width}
-                                      height={image.height}
-                                      sizes="(min-width: 768px) 300px, 50vw"
-                                      className="aspect-[2/1] w-full object-cover"
-                                    />
-                                  </div>
-                                  <figcaption className="mt-2 text-xs leading-relaxed text-fg-subtle">
-                                    {image.caption}
-                                  </figcaption>
-                                </figure>
-                              ))}
+                            <div className="mt-8 border-t border-line-soft pt-6">
+                              <ImageSlider
+                                images={exp.images}
+                                label={`${exp.company} system screenshots`}
+                                note="Internal systems — only the sign-in pages can be shown publicly."
+                              />
                             </div>
                           ) : null}
                         </div>
