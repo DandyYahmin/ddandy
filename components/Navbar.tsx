@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { navLinks, profile } from "@/lib/data";
+import { gmailComposeUrl, navLinks } from "@/lib/data";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
@@ -61,7 +61,9 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href={`mailto:${profile.email}`}
+            href={gmailComposeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="ml-3 inline-flex items-center rounded-lg bg-fg px-4 py-2 text-sm font-medium text-bg transition-colors duration-200 hover:bg-accent-600 hover:text-white"
           >
             Contact
@@ -106,7 +108,9 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                href={`mailto:${profile.email}`}
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="mt-4 inline-flex items-center justify-center rounded-lg bg-fg px-4 py-2.5 text-sm font-medium text-bg"
               >

@@ -1,5 +1,5 @@
 import { Linkedin, Mail } from "lucide-react";
-import { navLinks, profile } from "@/lib/data";
+import { gmailComposeUrl, navLinks, profile } from "@/lib/data";
 
 export function Footer() {
   return (
@@ -28,7 +28,9 @@ export function Footer() {
 
         <div className="flex items-center gap-2">
           <a
-            href={`mailto:${profile.email}`}
+            href={gmailComposeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Send an email"
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-fg-subtle transition-colors duration-200 hover:border-accent-600 hover:text-accent"
           >

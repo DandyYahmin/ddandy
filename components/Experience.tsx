@@ -6,6 +6,7 @@ import { Building2, ChevronDown } from "lucide-react";
 import { experiences } from "@/lib/data";
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
+import { ImageSlider } from "./ui/ImageSlider";
 
 export function Experience() {
   // Most recent role expanded by default; any card can be toggled independently.
@@ -128,6 +129,16 @@ export function Experience() {
                               </div>
                             ))}
                           </div>
+
+                          {exp.images ? (
+                            <div className="mt-8 border-t border-line-soft pt-6">
+                              <ImageSlider
+                                images={exp.images}
+                                label={`${exp.company} system screenshots`}
+                                note="Internal systems — only the sign-in pages can be shown publicly."
+                              />
+                            </div>
+                          ) : null}
                         </div>
                       </motion.div>
                     ) : null}
