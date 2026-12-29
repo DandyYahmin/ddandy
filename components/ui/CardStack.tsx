@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -10,6 +10,12 @@ export type StackCard = { title: string; content: ReactNode };
 const DRAG_THRESHOLD = 5;
 /** Share of a card's width that must be dragged to move on to the next one. */
 const SWIPE_RATIO = 0.18;
+/** Sideways scroll (px) needed to move on to the next card. */
+const WHEEL_THRESHOLD = 40;
+/** A pause this long (ms) between wheel events ends a scroll gesture. */
+const WHEEL_IDLE = 120;
+/** Shortest time (ms) between two cards while one gesture keeps going. */
+const WHEEL_COOLDOWN = 320;
 /** Cards further from the centre than this are fully faded out. */
 const VISIBLE_RANGE = 2.6;
 const EASE = "500ms cubic-bezier(0.22, 1, 0.36, 1)";
@@ -44,7 +50,7 @@ function transitionFor(offset: number, previous: number): string {
 
 /**
  * Looping stack of cards with the active one centred in front. Move with a
- * swipe or mouse drag, the arrows, the dots, or by clicking a card behind.
+ * swipe, sideways scroll or mouse drag, the arrows, the dots, or by clicking a card behind.
  */
 export function CardStack({ cards, label }: { cards: StackCard[]; label: string }) {
   const count = cards.length;
@@ -52,10 +58,68 @@ export function CardStack({ cards, label }: { cards: StackCard[]; label: string 
   /** Live drag distance, in cards. */
   const [pull, setPull] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
   const press = useRef({ down: false, moved: false, startX: 0, width: 1 });
 
   const go = (to: number) =>
     setPosition({ active: ((to % count) + count) % count, previous: active });
+
+  const step = useCallback(
+    (direction: number) =>
+      setPosition((p) => ({
+        active: (p.active + direction + count) % count,
+        previous: p.active,
+      })),
+    [count],
+  );
+
+  // Two-finger trackpad swipes and Shift + wheel arrive as sideways wheel
+  // events. React's wheel listeners are passive, so they could not stop the
+  // browser from treating the same swipe as "back".
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    let travelled = 0;
+    let lastTime = 0;
+    let lastSize = 0;
+    let steppedAt = 0;
+    let waiting = false;
+
+    const onWheel = (e: WheelEvent) => {
+      const raw = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+      // Mostly vertical scrolling belongs to the page.
+      if (!raw || (!e.shiftKey && Math.abs(raw) <= Math.abs(e.deltaY))) return;
+      e.preventDefault();
+
+      const delta = e.deltaMode === WheelEvent.DOM_DELTA_LINE ? raw * 16 : raw;
+      const size = Math.abs(delta);
+      if (e.timeStamp - lastTime > WHEEL_IDLE) {
+        travelled = 0;
+        waiting = false;
+      } else if (
+        // Trackpad momentum only slows down; a steady or faster scroll is the user.
+        waiting &&
+        e.timeStamp - steppedAt > WHEEL_COOLDOWN &&
+        size >= 30 &&
+        size >= lastSize
+      ) {
+        travelled = 0;
+        waiting = false;
+      }
+      lastTime = e.timeStamp;
+      lastSize = size;
+      if (waiting) return;
+
+      travelled += delta;
+      if (Math.abs(travelled) < WHEEL_THRESHOLD) return;
+      step(Math.sign(travelled));
+      waiting = true;
+      steppedAt = e.timeStamp;
+    };
+
+    list.addEventListener("wheel", onWheel, { passive: false });
+    return () => list.removeEventListener("wheel", onWheel);
+  }, [step]);
 
   /** Shortest signed distance from the centre, wrapping around the loop. */
   const offsetOf = (index: number, centre: number) => {
@@ -103,7 +167,7 @@ export function CardStack({ cards, label }: { cards: StackCard[]; label: string 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
-    go(active + (e.key === "ArrowRight" ? 1 : -1));
+    step(e.key === "ArrowRight" ? 1 : -1);
   };
 
   const arrow =
@@ -114,6 +178,7 @@ export function CardStack({ cards, label }: { cards: StackCard[]; label: string 
       {/* Bleeds to the screen edge on phones so neighbouring cards can peek. */}
       <div className="-mx-6 overflow-x-clip px-6 lg:mx-0 lg:px-0">
         <ul
+          ref={listRef}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={() => endDrag(true)}
@@ -156,7 +221,7 @@ export function CardStack({ cards, label }: { cards: StackCard[]; label: string 
       <div className="mt-8 flex items-center justify-center gap-4">
         <button
           type="button"
-          onClick={() => go(active - 1)}
+          onClick={() => step(-1)}
           aria-label="Previous card"
           className={arrow}
         >
@@ -184,7 +249,7 @@ export function CardStack({ cards, label }: { cards: StackCard[]; label: string 
         </div>
         <button
           type="button"
-          onClick={() => go(active + 1)}
+          onClick={() => step(1)}
           aria-label="Next card"
           className={arrow}
         >
