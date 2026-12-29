@@ -119,6 +119,7 @@ export type Experience = {
   current: boolean;
   summary: string;
   highlights: { title: string; body: string }[];
+  images?: ProjectImage[];
 };
 
 export const experiences: Experience[] = [
@@ -146,6 +147,15 @@ export const experiences: Experience[] = [
       {
         title: "Workflow automation",
         body: "Automated quota deduction for leave and reimbursement requests, and dynamic client invoicing generated directly from finalised payroll data.",
+      },
+    ],
+    images: [
+      {
+        src: "/experience-hris.webp",
+        alt: "Sign-in page of the HRIS with employee number and password fields beside the headline Empower Your HR",
+        width: 2559,
+        height: 1342,
+        caption: "HRIS — employee sign-in page",
       },
     ],
   },
@@ -177,6 +187,50 @@ export const experiences: Experience[] = [
       {
         title: "Event System",
         body: "Backend infrastructure for scheduling unit activities, seminar and workshop ticketing, registration workflows and an admin management cockpit.",
+      },
+    ],
+    images: [
+      {
+        src: "/experience-ubl-monitoring.webp",
+        alt: "Sign-in page of the IT Directorate monitoring system with a link to the ticket monitoring board",
+        width: 2559,
+        height: 1344,
+        caption: "IT Directorate Monitoring & Ticketing",
+      },
+      {
+        src: "/experience-ubl-doctoral.webp",
+        alt: "Sign-in page of the Doctoral Secretariat website",
+        width: 1600,
+        height: 792,
+        caption: "Doctoral Secretariat System (S3)",
+      },
+      {
+        src: "/experience-ubl-partnership.webp",
+        alt: "Sign-in page of SIKERMA, the Budi Luhur partnership system",
+        width: 1600,
+        height: 792,
+        caption: "Institutional Partnership System",
+      },
+      {
+        src: "/experience-ubl-finance.webp",
+        alt: "Sign-in page of the university finance website",
+        width: 1600,
+        height: 756,
+        caption: "Financial System — finance unit",
+      },
+      {
+        src: "/experience-ubl-budget.webp",
+        alt: "Sign-in page of the university budget website",
+        width: 1600,
+        height: 756,
+        caption: "Financial System — budgeting",
+      },
+      {
+        src: "/experience-ubl-event.webp",
+        alt: "Sign-in page of the university event website",
+        width: 1600,
+        height: 792,
+        caption: "Event System",
       },
     ],
   },
