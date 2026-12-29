@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Linkedin, Mail, MapPin } from "lucide-react";
-import { profile, stats } from "@/lib/data";
+import { gmailComposeUrl, profile, stats } from "@/lib/data";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -78,14 +78,7 @@ export function Hero() {
                 View Experience
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-5 py-3 text-sm font-medium text-fg transition-colors duration-200 hover:border-accent-600 hover:text-accent"
-              >
-                Contact Me
-              </a>
-
-              <div className="ml-1 flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <a
                   href={profile.linkedin}
                   target="_blank"
@@ -96,7 +89,9 @@ export function Hero() {
                   <Linkedin className="h-4.5 w-4.5" />
                 </a>
                 <a
-                  href={`mailto:${profile.email}`}
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Send an email"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line-strong bg-surface text-fg-muted transition-colors duration-200 hover:border-accent-600 hover:text-accent"
                 >

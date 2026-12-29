@@ -1,5 +1,5 @@
 import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
-import { profile } from "@/lib/data";
+import { gmailComposeUrl, profile } from "@/lib/data";
 import { Reveal } from "./ui/Reveal";
 
 export function Contact() {
@@ -21,7 +21,9 @@ export function Contact() {
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <a
-                href={`mailto:${profile.email}`}
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-lg bg-panel-fg px-5 py-3 text-sm font-medium text-panel transition-colors duration-200 hover:bg-accent-600 hover:text-white"
               >
                 <Mail className="h-4 w-4" aria-hidden />

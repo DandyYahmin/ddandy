@@ -13,6 +13,9 @@ export const profile = {
   location: "Jakarta, Indonesia",
 } as const;
 
+/** Opens a new Gmail message addressed to the profile email. */
+export const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`;
+
 export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
