@@ -102,7 +102,7 @@ export function Hero() {
 
             <motion.dl
               variants={item}
-              className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-8"
+              className="mt-12 grid max-w-sm grid-cols-2 gap-6 border-t border-line pt-8"
             >
               {stats.map((stat) => (
                 <div key={stat.label}>

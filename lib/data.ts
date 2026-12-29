@@ -20,13 +20,11 @@ export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#project" },
-  { label: "Certifications", href: "#certifications" },
 ] as const;
 
 export const stats = [
   { value: "3.91", label: "GPA — Informatics Engineering" },
   { value: "8+", label: "Production systems shipped" },
-  { value: "7", label: "Certifications earned" },
 ] as const;
 
 export type SkillGroup = {
@@ -398,41 +396,3 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-export const certifications = [
-  {
-    title: "Qualification II — Software Engineering",
-    issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-    meta: "National competency certification · April 2023 — April 2026",
-  },
-  {
-    title: "Test of English for International Communication (TOEIC)",
-    issuer: "International Test Center",
-    meta: "Score: 605",
-  },
-  {
-    title: "Python Essentials 2",
-    issuer: "Cisco",
-    meta: "Issued July 2024",
-  },
-  {
-    title: "Python Essentials 1",
-    issuer: "Cisco",
-    meta: "Issued July 2024",
-  },
-  {
-    title: "Data Analytics Essentials",
-    issuer: "Cisco",
-    meta: "Issued July 2024",
-  },
-  {
-    title: "Backend — Basic Golang",
-    issuer: "MySkill",
-    meta: "Issued March 2024",
-  },
-  {
-    title: "Budi Luhur University Algorithm Certification",
-    issuer: "Universitas Budi Luhur",
-    meta: "Issued February 2024",
-  },
-] as const;

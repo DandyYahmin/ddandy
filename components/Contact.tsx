@@ -4,7 +4,7 @@ import { Reveal } from "./ui/Reveal";
 
 export function Contact() {
   return (
-    <section id="contact" className="border-t border-line bg-surface-muted/70">
+    <section id="contact">
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
         <Reveal>
           <div className="rounded-3xl border border-line bg-panel px-8 py-14 text-center sm:px-14">
