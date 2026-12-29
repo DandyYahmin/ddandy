@@ -242,6 +242,14 @@ export const featuredProject = {
   ],
 } as const;
 
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+};
+
 export type Project = {
   title: string;
   context: string;
@@ -249,6 +257,8 @@ export type Project = {
   intro: string;
   highlights: { title: string; body: string }[];
   stack: string[];
+  images: ProjectImage[];
+  link?: { label: string; href: string };
 };
 
 export const projects: Project[] = [
@@ -277,6 +287,23 @@ export const projects: Project[] = [
       },
     ],
     stack: ["ASP.NET Core", "ReactJS", "TypeScript", "Vite", "PostgreSQL", "Dapper ORM"],
+    images: [
+      {
+        src: "/project-mbs-website.webp",
+        alt: "PT Mandiri Buana Sertifikasi website homepage with the headline Menjamin Kualitas, Keselamatan, dan Kepatuhan beside a refinery photo",
+        width: 1600,
+        height: 847,
+        caption: "Company website — bilingual public profile for the inspection and certification services.",
+      },
+      {
+        src: "/project-mbs-erp.webp",
+        alt: "Sign-in page of the internal ERP with the Mandiri Buana Sertifikasi logo and username and password fields",
+        width: 1600,
+        height: 838,
+        caption: "Internal ERP — sign-in page, the entry point to role-based access.",
+      },
+    ],
+    link: { label: "Visit website", href: "https://mbsertifikasi.co.id/" },
   },
   {
     title: "COMPASS: Game-Based Computer Learning",
@@ -303,6 +330,15 @@ export const projects: Project[] = [
       },
     ],
     stack: ["NextJS", "ReactJS", "TypeScript", "Three.js", "Drizzle ORM", "Turso (SQLite)", "Cloudflare R2"],
+    images: [
+      {
+        src: "/project-compass.webp",
+        alt: "COMPASS title screen set in an illustrated classroom, with Play, Register and Language buttons",
+        width: 1600,
+        height: 839,
+        caption: "Title screen — play, register or switch between Indonesian and English.",
+      },
+    ],
   },
 ];
 

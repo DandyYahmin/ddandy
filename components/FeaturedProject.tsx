@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CheckCircle2, Layers, ShieldCheck, TrendingUp } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Layers, ShieldCheck, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { featuredProject, projects } from "@/lib/data";
 import { Section } from "./ui/Section";
@@ -112,19 +112,32 @@ export function FeaturedProject() {
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {projects.map((project, i) => (
-          <Reveal key={project.title} delay={i * 0.08}>
-            <article className="flex h-full flex-col rounded-3xl border border-line bg-surface p-8 sm:p-10">
-              <p className="text-xs uppercase tracking-[0.16em] text-fg-subtle">
-                {project.context} · {project.date}
-              </p>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight text-fg sm:text-2xl">
-                {project.title}
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-fg-muted">{project.intro}</p>
+      {projects.map((project) => (
+        <article
+          key={project.title}
+          className="mt-6 overflow-hidden rounded-3xl border border-line bg-surface"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="border-line p-8 sm:p-10 lg:col-span-7 lg:border-r">
+              <Reveal>
+                <p className="text-xs uppercase tracking-[0.16em] text-fg-subtle">
+                  {project.context} · {project.date}
+                </p>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+                  {project.title}
+                </h3>
+                <p className="mt-5 max-w-xl text-sm leading-relaxed text-fg-muted">
+                  {project.intro}
+                </p>
 
-              <ul className="mt-7 space-y-5">
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <Pill key={tech}>{tech}</Pill>
+                  ))}
+                </div>
+              </Reveal>
+
+              <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
                 {project.highlights.map((h) => (
                   <li key={h.title}>
                     <h4 className="flex items-center gap-2.5 text-sm font-semibold text-fg">
@@ -134,22 +147,53 @@ export function FeaturedProject() {
                       />
                       {h.title}
                     </h4>
-                    <p className="mt-1.5 pl-4 text-sm leading-relaxed text-fg-muted">
+                    <p className="mt-2 pl-4 text-sm leading-relaxed text-fg-muted">
                       {h.body}
                     </p>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-auto flex flex-wrap gap-2 pt-8">
-                {project.stack.map((tech) => (
-                  <Pill key={tech}>{tech}</Pill>
-                ))}
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+              {project.link ? (
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-9 inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-sm font-medium text-fg transition-colors duration-200 hover:border-accent-600 hover:text-accent"
+                >
+                  {project.link.label}
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </a>
+              ) : null}
+            </div>
+
+            <div className="flex flex-col justify-center gap-6 bg-surface-muted/70 p-8 sm:p-10 lg:col-span-5">
+              {project.images.map((image, i) => (
+                <Reveal key={image.src} delay={i * 0.08}>
+                  <figure>
+                    <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.05),0_10px_28px_-14px_rgba(0,0,0,0.25)]">
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={image.width}
+                        height={image.height}
+                        sizes="(min-width: 1024px) 460px, 100vw"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <figcaption className="mt-3 text-xs leading-relaxed text-fg-subtle">
+                      {image.caption}
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
     </Section>
   );
 }
