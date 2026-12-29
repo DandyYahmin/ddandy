@@ -9,7 +9,7 @@ export function Certifications() {
       id="certifications"
       eyebrow="Credentials"
       title="Certifications"
-      description="Independently assessed competency, verified by national and international bodies."
+      description="Competency certificates from national, international and academic issuers."
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {certifications.map((cert, i) => (

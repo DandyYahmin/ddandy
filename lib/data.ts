@@ -16,14 +16,14 @@ export const profile = {
 export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Project", href: "#project" },
+  { label: "Projects", href: "#project" },
   { label: "Certifications", href: "#certifications" },
 ] as const;
 
 export const stats = [
   { value: "3.91", label: "GPA — Informatics Engineering" },
   { value: "8+", label: "Production systems shipped" },
-  { value: "2", label: "Professional certifications" },
+  { value: "7", label: "Certifications earned" },
 ] as const;
 
 export type SkillGroup = {
@@ -34,22 +34,64 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Languages & Frameworks",
-    description: "Day-to-day tools for building services and interfaces.",
+    title: "Languages",
+    description: "What the services, interfaces and scripts are written in.",
     items: [
       "PHP",
       "JavaScript",
       "TypeScript",
-      "ReactJS",
-      "NextJS",
-      "Express",
-      "Laravel",
+      "Python",
+      "Go",
+      "C",
+      "C++",
+      "SQL",
+      "HTML",
     ],
   },
   {
-    title: "Databases & Tooling",
-    description: "Data modelling, persistence and collaboration workflow.",
-    items: ["MySQL", "Oracle Database", "Git"],
+    title: "Frameworks & Libraries",
+    description: "Day-to-day tools for building services and interfaces.",
+    items: [
+      "Laravel",
+      "ReactJS",
+      "NextJS",
+      "Express",
+      "ASP.NET Core",
+      "Astro",
+      "Tailwind CSS",
+      "Three.js",
+      "Dapper ORM",
+    ],
+  },
+  {
+    title: "Databases & System Design",
+    description: "Data modelling, persistence and API contracts.",
+    items: [
+      "MySQL",
+      "PostgreSQL",
+      "Oracle Database",
+      "REST API",
+      "ERD",
+      "Algorithms",
+      "Flowchart",
+    ],
+  },
+  {
+    title: "Tools & Platforms",
+    description: "Collaboration workflow, testing and infrastructure.",
+    items: ["Git", "Bitbucket", "Postman API", "JetBrains DataGrip", "Linux", "Cloudflare"],
+  },
+  {
+    title: "Data & SEO",
+    description: "Turning data into decisions and content into search visibility.",
+    items: [
+      "Data Analytics",
+      "Tableau",
+      "Microsoft Excel",
+      "On-Page SEO",
+      "Keyword Research",
+      "Copywriting",
+    ],
   },
 ];
 
@@ -57,7 +99,13 @@ export const education = {
   degree: "Sarjana Komputer (S.Kom), Teknik Informatika",
   concentration: "Artificial Intelligence",
   institution: "Universitas Budi Luhur",
+  period: "September 2023 — February 2027",
   gpa: "3.91 / 4.00",
+  previous: {
+    institution: "SMK Telkom Jakarta",
+    major: "Software Engineering",
+    period: "July 2020 — July 2023",
+  },
 } as const;
 
 export type Experience = {
@@ -139,8 +187,16 @@ export const experiences: Experience[] = [
       "Content and search performance for the company's owned publishing channels.",
     highlights: [
       {
-        title: "Data-driven content & keyword strategy",
-        body: "Created SEO articles on Blogger and WordPress, refining keyword strategies to grow organic search traffic measurably.",
+        title: "SEO content production",
+        body: "Wrote original articles covering company information with internal and external backlinks to the main website, meeting SEO standards.",
+      },
+      {
+        title: "Brand & website optimisation",
+        body: "Worked with Tokoh Digital Marketing Indonesia to advertise the brand and optimise the company website to appear on the first page of search results.",
+      },
+      {
+        title: "Consistent publishing",
+        body: "Published 3 to 5 articles per day across the company's Blogger and WordPress channels.",
       },
     ],
   },
@@ -149,7 +205,7 @@ export const experiences: Experience[] = [
 export const featuredProject = {
   title: "Restoran Nasi Liwet Keprabon Bu Darmi",
   client: "CV. Yasa Piranti Dalem",
-  date: "September 2025",
+  date: "November 2025 — February 2026",
   subtitle: "End-to-End Financial Information Web API System",
   intro:
     "A complete financial backbone for a multi-branch restaurant group — secured transport, forecast-aware analytics and reporting built for real accounting scrutiny.",
@@ -167,26 +223,123 @@ export const featuredProject = {
     {
       icon: "layers",
       title: "Operations & Reporting",
-      body: "Multi-branch data master management with flexible multi-filter sales reporting across date ranges, branches and payment methods, plus Excel export.",
+      body: "Multi-branch master data management with dynamic sales reporting filtered by date range and branch, plus Excel export for audit and financial documentation.",
     },
     {
       icon: "check",
-      title: "Full SDLC Ownership",
-      body: "Managed the lifecycle end to end — from ERD and schema design through implementation to rigid Black-box testing before handover.",
+      title: "Frontend to Testing",
+      body: "Responsible for frontend development through functional Black-box testing, confirming the system was stable before rollout.",
     },
   ],
-  stack: ["HMAC-SHA256", "REST Web API", "SES Forecasting", "MySQL", "Excel Export"],
+  stack: [
+    "Laravel",
+    "ReactJS",
+    "MySQL",
+    "HMAC-SHA256",
+    "REST Web API",
+    "SES Forecasting",
+    "Excel Export",
+  ],
 } as const;
+
+export type Project = {
+  title: string;
+  context: string;
+  date: string;
+  intro: string;
+  highlights: { title: string; body: string }[];
+  stack: string[];
+};
+
+export const projects: Project[] = [
+  {
+    title: "Web-Based ERP & Company Profile",
+    context: "PT Mandiri Buana Sertifikasi",
+    date: "August 2026 — October 2026",
+    intro:
+      "An internal ERP and the official company website for a technical inspection body serving the oil, gas and industrial sectors, designed and built independently.",
+    highlights: [
+      {
+        title: "Architecture & access control",
+        body: "A .NET 10 REST API separated from a React frontend, with cookie-based JWT authentication, token revocation and role-based access control.",
+      },
+      {
+        title: "Finance & operations",
+        body: "Inspection jobs and assignments, invoicing and payments, and vouchers with multi-level approval and automatic document numbering.",
+      },
+      {
+        title: "HR & payroll",
+        body: "Employee data, attendance and holidays feeding payroll runs with JKK/BPJS rates, PPh 21 calculation and Year-to-Date opening balances.",
+      },
+      {
+        title: "End-to-end delivery",
+        body: "From PostgreSQL schema design with Dapper, FluentValidation and OpenAPI documentation to production deployment on Windows Server (IIS).",
+      },
+    ],
+    stack: ["ASP.NET Core", "ReactJS", "TypeScript", "Vite", "PostgreSQL", "Dapper ORM"],
+  },
+  {
+    title: "COMPASS: Game-Based Computer Learning",
+    context: "Collaborative project",
+    date: "May 2026 — July 2026",
+    intro:
+      "Computer Procedural Assessment and Skill Simulator — a web platform that turns computer science material into a game of virtual museums, artefacts, quizzes and puzzles.",
+    highlights: [
+      {
+        title: "Game & learning",
+        body: "Players explore a museum maze through five generations of computers, inspect 3D models such as ENIAC and the IBM System/360 in the browser, then complete a timeline puzzle.",
+      },
+      {
+        title: "Backend & data",
+        body: "A layered REST API (Route, Service, Repository) with Zod validation and Drizzle ORM on Turso, storing each student's progress, inventory and attempts.",
+      },
+      {
+        title: "Authentication & security",
+        body: "Email and Google OAuth 2.0 login, httpOnly cookie sessions with hashed tokens, rate limiting and time-limited signed URLs for 3D assets on Cloudflare R2.",
+      },
+      {
+        title: "Controls & languages",
+        body: "Keyboard and touch controls, with the interface available in Indonesian and English.",
+      },
+    ],
+    stack: ["NextJS", "ReactJS", "TypeScript", "Three.js", "Drizzle ORM", "Turso (SQLite)", "Cloudflare R2"],
+  },
+];
 
 export const certifications = [
   {
     title: "Qualification II — Software Engineering",
     issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-    meta: "National competency certification",
+    meta: "National competency certification · April 2023 — April 2026",
   },
   {
     title: "Test of English for International Communication (TOEIC)",
     issuer: "International Test Center",
     meta: "Score: 605",
+  },
+  {
+    title: "Python Essentials 2",
+    issuer: "Cisco",
+    meta: "Issued July 2024",
+  },
+  {
+    title: "Python Essentials 1",
+    issuer: "Cisco",
+    meta: "Issued July 2024",
+  },
+  {
+    title: "Data Analytics Essentials",
+    issuer: "Cisco",
+    meta: "Issued July 2024",
+  },
+  {
+    title: "Backend — Basic Golang",
+    issuer: "MySkill",
+    meta: "Issued March 2024",
+  },
+  {
+    title: "Budi Luhur University Algorithm Certification",
+    issuer: "Universitas Budi Luhur",
+    meta: "Issued February 2024",
   },
 ] as const;

@@ -48,6 +48,14 @@ export function Skills() {
                 Concentration in {education.concentration}
               </p>
               <p className="mt-4 text-sm text-panel-fg-muted">{education.institution}</p>
+              <p className="mt-1 text-xs text-panel-fg-muted">{education.period}</p>
+
+              <div className="mt-5 border-t border-panel-fg/10 pt-5">
+                <p className="text-sm font-medium">{education.previous.institution}</p>
+                <p className="mt-1 text-xs text-panel-fg-muted">
+                  {education.previous.major} · {education.previous.period}
+                </p>
+              </div>
             </div>
 
             <div className="mt-8 flex items-end justify-between border-t border-panel-fg/10 pt-6">

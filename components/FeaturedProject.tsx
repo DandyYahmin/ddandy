@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CheckCircle2, Layers, ShieldCheck, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { featuredProject } from "@/lib/data";
+import { featuredProject, projects } from "@/lib/data";
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
 import { Pill } from "./ui/Badge";
@@ -18,8 +18,8 @@ export function FeaturedProject() {
     <Section
       id="project"
       eyebrow="Featured work"
-      title="Financial Web API with forecasting"
-      description="A single project shown in depth, because depth is the point — security, analytics and reporting built to survive an audit."
+      title="Projects"
+      description="One project shown in depth, followed by recent work across enterprise systems and interactive learning."
       muted
     >
       <div className="overflow-hidden rounded-3xl border border-line bg-surface">
@@ -110,6 +110,45 @@ export function FeaturedProject() {
             </Reveal>
           </div>
         </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {projects.map((project, i) => (
+          <Reveal key={project.title} delay={i * 0.08}>
+            <article className="flex h-full flex-col rounded-3xl border border-line bg-surface p-8 sm:p-10">
+              <p className="text-xs uppercase tracking-[0.16em] text-fg-subtle">
+                {project.context} · {project.date}
+              </p>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight text-fg sm:text-2xl">
+                {project.title}
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-fg-muted">{project.intro}</p>
+
+              <ul className="mt-7 space-y-5">
+                {project.highlights.map((h) => (
+                  <li key={h.title}>
+                    <h4 className="flex items-center gap-2.5 text-sm font-semibold text-fg">
+                      <span
+                        aria-hidden
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-600"
+                      />
+                      {h.title}
+                    </h4>
+                    <p className="mt-1.5 pl-4 text-sm leading-relaxed text-fg-muted">
+                      {h.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto flex flex-wrap gap-2 pt-8">
+                {project.stack.map((tech) => (
+                  <Pill key={tech}>{tech}</Pill>
+                ))}
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </Section>
   );
