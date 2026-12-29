@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Layers, ShieldCheck, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { featuredProject, projects } from "@/lib/data";
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
 import { Pill } from "./ui/Badge";
+import { ZoomableImage } from "./ui/ZoomableImage";
 
 const icons: Record<string, LucideIcon> = {
   shield: ShieldCheck,
@@ -74,7 +74,7 @@ export function FeaturedProject() {
                     <span className="h-2 w-2 rounded-full bg-line-strong" />
                     <span className="h-2 w-2 rounded-full bg-line-strong" />
                   </div>
-                  <Image
+                  <ZoomableImage
                     src="/project-dashboard.png"
                     alt="Sales analytics dashboard showing actual revenue against an SES forecast, top products and branch contribution"
                     width={2538}
@@ -93,7 +93,7 @@ export function FeaturedProject() {
             <Reveal delay={0.08}>
               <figure>
                 <div className="overflow-hidden rounded-xl border border-line bg-surface p-2">
-                  <Image
+                  <ZoomableImage
                     src="/project-architecture.png"
                     alt="System architecture: client sends an HMAC-SHA256 signed request through the API gateway to the service layer and MySQL, branching to a data aggregator and SES forecasting module"
                     width={1024}
@@ -175,7 +175,7 @@ export function FeaturedProject() {
                 <Reveal key={image.src} delay={i * 0.08}>
                   <figure>
                     <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.05),0_10px_28px_-14px_rgba(0,0,0,0.25)]">
-                      <Image
+                      <ZoomableImage
                         src={image.src}
                         alt={image.alt}
                         width={image.width}
