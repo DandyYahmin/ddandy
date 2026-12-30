@@ -11,6 +11,8 @@ export const profile = {
   email: "dandydarmawanalyahmin@gmail.com",
   linkedin: "https://www.linkedin.com/in/dandydarmawanalyahmin/",
   location: "Jakarta, Indonesia",
+  /** Lives in `public/`; replace the file to update the CV. */
+  cv: "/CV-Dandy_Darmawan_Al_Yahmin.pdf",
 } as const;
 
 /** Opens a new Gmail message addressed to the profile email. */
