@@ -263,7 +263,7 @@ export const featuredProject = {
   title: "Restoran Nasi Liwet Keprabon Bu Darmi",
   client: "CV. Yasa Piranti Dalem",
   date: "November 2025 — February 2026",
-  subtitle: "End-to-End Financial Information Web API System",
+  subtitle: "Sales Recording & Forecasting System",
   intro:
     "A complete financial backbone for a multi-branch restaurant group — secured transport, forecast-aware analytics and reporting built for real accounting scrutiny.",
   pillars: [
