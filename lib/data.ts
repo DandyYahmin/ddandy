@@ -394,5 +394,6 @@ export const projects: Project[] = [
         caption: "Title screen — play, register or switch between Indonesian and English.",
       },
     ],
+    link: { label: "Visit website", href: "https://playcompass.my.id/" },
   },
 ];
