@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Linkedin, Mail, MapPin, Printer } from "lucide-react";
 import { gmailComposeUrl, profile, stats } from "@/lib/data";
 
 export function Hero() {
@@ -77,6 +77,15 @@ export function Hero() {
               >
                 View Experience
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href={profile.cv}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-5 text-sm font-medium text-fg transition-colors duration-200 hover:border-accent-600 hover:text-accent"
+              >
+                <Printer className="h-4 w-4" aria-hidden />
+                Print CV
               </a>
               <div className="flex items-center gap-2">
                 <a

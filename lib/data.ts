@@ -11,6 +11,8 @@ export const profile = {
   email: "dandydarmawanalyahmin@gmail.com",
   linkedin: "https://www.linkedin.com/in/dandydarmawanalyahmin/",
   location: "Jakarta, Indonesia",
+  /** Lives in `public/`; replace the file to update the CV. */
+  cv: "/CV-Dandy_Darmawan_Al_Yahmin.pdf",
 } as const;
 
 /** Opens a new Gmail message addressed to the profile email. */
@@ -125,8 +127,8 @@ export const experiences: Experience[] = [
     company: "Gama Integrasi",
     role: "Software Engineer",
     employment: "Contract",
-    period: "April 2026 — Present",
-    current: true,
+    period: "April 2026 — December 2026",
+    current: false,
     summary:
       "Backend Developer for a robust, multi-tenant HRIS (Human Resource Information System) serving multiple client organisations from a single engine.",
     highlights: [
@@ -161,7 +163,7 @@ export const experiences: Experience[] = [
     company: "Budi Luhur University",
     role: "Software Engineer",
     employment: "Contract",
-    period: "February 2024 — Present",
+    period: "February 2024 — February 2027",
     current: true,
     summary:
       "Full-stack and backend engineer across five institutional platforms used daily by directorates, faculty secretariats and finance units.",
@@ -261,7 +263,7 @@ export const featuredProject = {
   title: "Restoran Nasi Liwet Keprabon Bu Darmi",
   client: "CV. Yasa Piranti Dalem",
   date: "November 2025 — February 2026",
-  subtitle: "End-to-End Financial Information Web API System",
+  subtitle: "Sales Recording & Forecasting System",
   intro:
     "A complete financial backbone for a multi-branch restaurant group — secured transport, forecast-aware analytics and reporting built for real accounting scrutiny.",
   pillars: [
@@ -393,6 +395,28 @@ export const projects: Project[] = [
         height: 1342,
         caption: "Title screen — play, register or switch between Indonesian and English.",
       },
+      {
+        src: "/project-compass-courses.webp",
+        alt: "COMPASS course selection with Computer History open and three further courses marked coming soon",
+        width: 2529,
+        height: 1344,
+        caption: "Course selection — Computer History is playable, with more courses on the way.",
+      },
+      {
+        src: "/project-compass-roadmap.webp",
+        alt: "Computer History roadmap: seven numbered levels on a path through an illustrated computer museum, with level one active",
+        width: 2554,
+        height: 1342,
+        caption: "Level roadmap — a path through the computer museum, one level at a time.",
+      },
+      {
+        src: "/project-compass-profile.webp",
+        alt: "COMPASS player profile card with account details, an edit button, a language switch and sign out",
+        width: 2559,
+        height: 1341,
+        caption: "Player profile — account details, language switch and Google-managed sign-in.",
+      },
     ],
+    link: { label: "Visit website", href: "https://playcompass.my.id/" },
   },
 ];

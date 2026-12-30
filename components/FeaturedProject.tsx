@@ -170,7 +170,7 @@ export function FeaturedProject() {
               ) : null}
             </div>
 
-            <div className="flex flex-col justify-center gap-6 bg-surface-muted/70 p-8 sm:p-10 lg:col-span-5">
+            <div className="flex flex-col gap-6 bg-surface-muted/70 p-8 sm:p-10 lg:col-span-5">
               {project.images.map((image, i) => (
                 <Reveal key={image.src} delay={i * 0.08}>
                   <figure>
