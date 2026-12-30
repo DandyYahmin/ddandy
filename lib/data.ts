@@ -125,8 +125,8 @@ export const experiences: Experience[] = [
     company: "Gama Integrasi",
     role: "Software Engineer",
     employment: "Contract",
-    period: "April 2026 — Present",
-    current: true,
+    period: "April 2026 — December 2026",
+    current: false,
     summary:
       "Backend Developer for a robust, multi-tenant HRIS (Human Resource Information System) serving multiple client organisations from a single engine.",
     highlights: [
@@ -161,7 +161,7 @@ export const experiences: Experience[] = [
     company: "Budi Luhur University",
     role: "Software Engineer",
     employment: "Contract",
-    period: "February 2024 — Present",
+    period: "February 2024 — February 2027",
     current: true,
     summary:
       "Full-stack and backend engineer across five institutional platforms used daily by directorates, faculty secretariats and finance units.",
