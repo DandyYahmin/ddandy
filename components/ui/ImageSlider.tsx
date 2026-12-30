@@ -18,16 +18,10 @@ export function ImageSlider({
   images,
   label,
   note,
-  slideClassName = "w-[82%] sm:w-[46%]",
-  controlsBelow = false,
 }: {
   images: ProjectImage[];
   label: string;
   note?: string;
-  /** Slide width; keep it under 100% so the next image peeks in. */
-  slideClassName?: string;
-  /** Puts the note and arrows under the images instead of above them. */
-  controlsBelow?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
   const trackRef = useRef<HTMLUListElement>(null);
@@ -135,13 +129,9 @@ export function ImageSlider({
     "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-surface text-fg-muted transition-colors duration-200 hover:border-accent-600 hover:text-accent disabled:pointer-events-none disabled:opacity-40";
 
   return (
-    <div role="group" aria-label={label} className="flex flex-col">
+    <div role="group" aria-label={label}>
       {note || hasOverflow ? (
-        <div
-          className={`flex min-h-9 items-center justify-between gap-4 ${
-            controlsBelow ? "order-last mt-4" : "mb-4"
-          }`}
-        >
+        <div className="mb-4 flex min-h-9 items-center justify-between gap-4">
           <p className="text-xs leading-relaxed text-fg-subtle">{note}</p>
           {hasOverflow ? (
             <div className="flex shrink-0 gap-2">
@@ -180,7 +170,7 @@ export function ImageSlider({
         className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((image) => (
-          <li key={image.src} className={`shrink-0 snap-start ${slideClassName}`}>
+          <li key={image.src} className="w-[82%] shrink-0 snap-start sm:w-[46%]">
             <figure>
               <div className="overflow-hidden rounded-lg border border-line bg-surface-muted">
                 <ZoomableImage

@@ -4,7 +4,6 @@ import { featuredProject, projects } from "@/lib/data";
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
 import { Pill } from "./ui/Badge";
-import { ImageSlider } from "./ui/ImageSlider";
 import { ZoomableImage } from "./ui/ZoomableImage";
 
 const icons: Record<string, LucideIcon> = {
@@ -172,37 +171,25 @@ export function FeaturedProject() {
             </div>
 
             <div className="flex flex-col gap-6 bg-surface-muted/70 p-8 sm:p-10 lg:col-span-5">
-              {project.images.length > 2 ? (
-                <Reveal>
-                  <ImageSlider
-                    images={project.images}
-                    label={`${project.title} screenshots`}
-                    note={`${project.images.length} screenshots`}
-                    slideClassName="w-[88%]"
-                    controlsBelow
-                  />
+              {project.images.map((image, i) => (
+                <Reveal key={image.src} delay={i * 0.08}>
+                  <figure>
+                    <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.05),0_10px_28px_-14px_rgba(0,0,0,0.25)]">
+                      <ZoomableImage
+                        src={image.src}
+                        alt={image.alt}
+                        width={image.width}
+                        height={image.height}
+                        sizes="(min-width: 1024px) 460px, 100vw"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <figcaption className="mt-3 text-xs leading-relaxed text-fg-subtle">
+                      {image.caption}
+                    </figcaption>
+                  </figure>
                 </Reveal>
-              ) : (
-                project.images.map((image, i) => (
-                  <Reveal key={image.src} delay={i * 0.08}>
-                    <figure>
-                      <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.05),0_10px_28px_-14px_rgba(0,0,0,0.25)]">
-                        <ZoomableImage
-                          src={image.src}
-                          alt={image.alt}
-                          width={image.width}
-                          height={image.height}
-                          sizes="(min-width: 1024px) 460px, 100vw"
-                          className="h-auto w-full"
-                        />
-                      </div>
-                      <figcaption className="mt-3 text-xs leading-relaxed text-fg-subtle">
-                        {image.caption}
-                      </figcaption>
-                    </figure>
-                  </Reveal>
-                ))
-              )}
+              ))}
             </div>
           </div>
         </article>
